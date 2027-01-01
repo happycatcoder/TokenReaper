@@ -1,0 +1,549 @@
+{
+ "note": "Curated method catalog. Rule grammar is documented in harness/toolkit/__init__.py. evidence_n is the number of tasks showing the pattern. gap: pass share minus fail share of trials showing the pattern, from the entry's evidence (0 = measured not discriminating, null = no fail arm measured); start offers rank by it after a pre-rule match. states_pre: the text states its pre condition as a fact, so it is offered only when a pre rule matched.",
+ "show_limits": {
+  "start_block_entries": 2,
+  "runtime_notes_per_run": 2,
+  "total_model_visible_per_run": 4
+ },
+ "kinds": [
+  {
+   "id": "proof",
+   "signals": [
+    "list:ext(.v|.lean)",
+    "instr:/\\bprove\\b/ & instr:/\\b(theorem|lemma|coq|lean)\\b/"
+   ],
+   "offer": [
+    "contract-guard"
+   ]
+  },
+  {
+   "id": "cad-script",
+   "signals": [
+    "instr:/freecad|\\bstep file\\b|cadquery|partdesign|fcstd/"
+   ],
+   "offer": [
+    "image-zoom-sheet",
+    "file-digest-peek",
+    "fresh-input-selftest"
+   ]
+  },
+  {
+   "id": "media-to-artifact",
+   "signals": [
+    "instr:/\\.(png|jpe?g|pdf|mp3|wav)\\b/ & instr:/schematic|drawing|poster|transcribe|audio|harmoni[sz]|music excerpt|screenshot|image|graphic design/ & !instr:/answer-key|portal|billing system/"
+   ],
+   "offer": [
+    "image-zoom-sheet",
+    "doc-batch-convert",
+    "file-digest-peek"
+   ]
+  },
+  {
+   "id": "live-system",
+   "signals": [
+    "instr:/zero downtime|without (any )?downtime|in-flight|while serving|under load|is running on port|liveness|rolling deploy|cutover|respawn/"
+   ],
+   "offer": [
+    "resource-probe-table",
+    "differential-runner",
+    "service-mirror",
+    "process-hygiene"
+   ]
+  },
+  {
+   "id": "case-portal",
+   "signals": [
+    "instr:/\\bportal\\b|workstation gui|:5900|http:\\/\\/host:port|\\/api\\/v1|event feed|api\\.md|gateway|\\bsop\\b|operator manual/ & instr:/plan|decisions|cases|claims|declaration|invoices|queue|shift|campaign|submit/ & !kind:live-system",
+    "list:name(packet|agent_packet|sop) & instr:/plan|decisions|cases|claims|declaration|invoices|queue|shift|campaign|submit/ & !kind:live-system"
+   ],
+   "offer": [
+    "service-mirror",
+    "doc-batch-convert",
+    "file-digest-peek"
+   ]
+  },
+  {
+   "id": "forensics",
+   "signals": [
+    "instr:/suspicious|exfiltrat|compromis|identify the mechanism|qcow2|ovmf|\\.pcap|malware|restore the intended|higher than expected|captured network/"
+   ],
+   "offer": [
+    "binary-fingerprint-probe",
+    "snapshot-and-cmp"
+   ]
+  },
+  {
+   "id": "black-box-re",
+   "signals": [
+    "instr:/black-box|reference binary|reverse-engineer|\\bcipher\\b|stale model card|undocumented|not specified|no longer accessible|unknown proto|recover the (complete|ordered)/ & !kind:media-to-artifact & !kind:forensics",
+    "list:name(oracle*) & !kind:media-to-artifact & !kind:forensics"
+   ],
+   "offer": [
+    "differential-runner",
+    "variant-sweep",
+    "fresh-input-selftest",
+    "binary-fingerprint-probe"
+   ]
+  },
+  {
+   "id": "fix-code",
+   "signals": [
+    "instr:/repair|is broken|not working|not the same as|diverge|find and fix|fix the bug|resolve the issue|incorrect results|observed symptoms|data visibility failure|not trustworthy/",
+    "instr:/\\b(fix|debug|bug|incorrect|regression|stall|defect)\\b/ & list:ext(.py|.ts|.js|.c|.cc|.go|.rs|.sh) & !instr:/\\b(implement|clone|build a|write a|create a)\\b/ & !kind:case-portal"
+   ],
+   "offer": [
+    "fail-first-suite",
+    "differential-runner",
+    "snapshot-and-cmp",
+    "contract-guard"
+   ]
+  },
+  {
+   "id": "build-new",
+   "signals": [
+    "instr:/\\b(implement|build|develop|clone|create a|create the following|write a|write an|design a|port (the|this|a)|ported|move the)\\b/ & instr:/(\\/app|\\/workspace)\\S*\\.(py|ts|js|c|cc|go|rs|sh|v)\\b/ & !kind:fix-code & !kind:cad-script & !kind:proof & !kind:forensics",
+    "instr:/\\b(implement|build|develop|clone|create a|create the following|write a|write an|design a|port (the|this|a)|ported|move the)\\b/ & instr:/\\b(cli|command-line|tool|script|library|drop-in|verilog|web app|generator|kernel|trait)\\b/ & !kind:fix-code & !kind:cad-script & !kind:proof & !kind:forensics"
+   ],
+   "offer": [
+    "spec-validator-first",
+    "fresh-input-selftest",
+    "differential-runner",
+    "shipped-checker-import",
+    "library-source-probe"
+   ]
+  },
+  {
+   "id": "perf-tune",
+   "signals": [
+    "instr:/faster|speed(s|ed)? up|speedup|latency|throughput|fmax|layout shift|\\b\\d+x\\b|p95|improve the performance|startup time|worker startup|peak memory|max-memory|wall-clock/"
+   ],
+   "offer": [
+    "resource-probe-table",
+    "snapshot-and-cmp",
+    "differential-runner",
+    "process-hygiene"
+   ]
+  },
+  {
+   "id": "numeric-opt",
+   "signals": [
+    "instr:/trains? from|train(ed|ing)? a model|cross-entropy|validation loss|h100|\\bgpu\\b|torch|\\bpde\\b|equation|trajector|permittivity|waveguide|cost weights|simulated (hour|period|time)|lstm/ & !kind:cad-script & !kind:fix-code & !kind:forensics"
+   ],
+   "offer": [
+    "shipped-checker-import",
+    "spec-validator-first",
+    "variant-sweep",
+    "resource-probe-table"
+   ]
+  },
+  {
+   "id": "data-answer",
+   "signals": [
+    "instr:/determine|calculate|compute|report|identify|catalogue|annotate|model the|fitting|enrichment|recalculation|elucidat|which records|cluster/ & list:ext(.xls|.xlsx|.csv|.tsv|.json|.cif|.gz|.fa) & instr:/\\.(txt|json|csv)\\b/ & !kind:case-portal & !kind:live-system & !kind:forensics & !kind:fix-code & !kind:numeric-opt"
+   ],
+   "offer": [
+    "file-digest-peek",
+    "doc-batch-convert",
+    "variant-sweep"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "id": "install-fallback-chain",
+   "name": "Install without touching the system",
+   "delivery": "note",
+   "trigger": {
+    "pre": [],
+    "runtime": [
+     "fs:still_missing"
+    ]
+   },
+   "text": "The same tool or module is still missing after an install attempt: install into a scratch folder instead (pip install --target DIR, or apt-get download then dpkg -x DIR) and put DIR on PYTHONPATH or PATH.",
+   "helper": null,
+   "evidence": "Compiler fetch by download-and-unpack in 28 of 80 passes vs 3 of 30 fails; pip --target in 142 trials.",
+   "evidence_n": 11,
+   "risk": "apt mirror offline; pinned versions for parity checks",
+   "suits": "all",
+   "footprint": "pip3? install\\b[^\\n]*(--target|\\s-t\\s)|apt-get download|dpkg(-deb)? -x",
+   "gap": 0.25
+  },
+  {
+   "id": "fresh-input-selftest",
+   "name": "Run the deliverable on fresh and varied inputs",
+   "delivery": "note",
+   "trigger": {
+    "pre": [
+     "instr:/\\b(hidden|held-out|fresh(ly)?|general case|unseen|future|any (new )?input|other (inputs|seeds|configs))\\b/",
+     "instr:/\\b(match(es)?|identical to|same (output|result)s? as)\\b[^.]{0,60}\\b(production|legacy|reference|original|existing) (program|binary|command|scorer|implementation|executable|tool|system)\\b/"
+    ],
+    "runtime": []
+   },
+   "text": "If other inputs will be used, make variants of the visible input (new seed, renamed ids, dropped optional fields, other sizes), run the deliverable on each, and print one line per variant.",
+   "helper": null,
+   "evidence": "Own fresh-instance generator in 79 of 80 passes vs 11 of 30 fails; random-input self-test in 9 tasks.",
+   "evidence_n": 9,
+   "risk": "generator shares the author's misreading; perturbing only the config does not separate (66/67 vs 41/43)",
+   "suits": "all",
+   "footprint": "--seed\\b|\\bseeds?\\s+in\\b|random\\.seed\\(",
+   "gap": 0.62,
+   "states_pre": true,
+   "attach": "probe each field's domain: python3 vary.py --ref 'PROG {}' --base BASE --vary 1"
+  },
+  {
+   "id": "spec-validator-first",
+   "name": "Validator written from the instruction",
+   "delivery": "note",
+   "trigger": {
+    "pre": [
+     "instr:/(?:\\b(?:must|at least|at most|within|exactly|no more than)\\b[\\s\\S]*){3}/"
+    ],
+    "runtime": []
+   },
+   "text": "Before the solution, write a short validator from the instruction itself: one pass or fail row per stated limit, format rule and banned construct, with the line quoted. Run it on every candidate.",
+   "helper": null,
+   "evidence": "Validator written from the instruction first in 6 tasks (5 entries, cheap passes); present in fails too, value is early limit catching.",
+   "evidence_n": 6,
+   "risk": "copies a misreading; quote line numbers so the check is auditable",
+   "suits": "all",
+   "footprint": "\\w*(validat|spec_check|constraints?_check)\\w*\\.(py|sh|js)\\b",
+   "gap": 0.0
+  },
+  {
+   "id": "shipped-checker-import",
+   "name": "Use the shipped checker as the scorer",
+   "delivery": "note",
+   "trigger": {
+    "pre": [
+     "list:name(check|check.*|check_*|checker*|checks|validate*|grader*|render*|oracle*|score*|*_checker*)",
+     "instr:/\\b(checker|grader|oracle|renderer|validator)\\b/"
+    ],
+    "runtime": []
+   },
+   "text": "Where a checker, grader, renderer or oracle ships with the task, read its public functions, import it as the scorer inside your own search, and write an independent check for what it does not cover.",
+   "helper": null,
+   "evidence": "Supplied checker read before writing in 6 tasks (85, 83, 81, 68, 55, 34 trials).",
+   "evidence_n": 6,
+   "risk": "shipped checker is weaker than the hidden grader",
+   "suits": "all",
+   "footprint": "\\b(import|from)\\s+\\w*(check|valid|grade|render|oracle|score)\\w*",
+   "gap": null,
+   "states_pre": true
+  },
+  {
+   "id": "differential-runner",
+   "name": "Reference versus candidate on generated cases",
+   "delivery": "helper-script",
+   "trigger": {
+    "pre": [
+     "instr:/\\b(match(es)?|identical|parity|same (output|result)s?|equivalent|drop-in|reference (binary|implementation)|port(ed)?|faster than|batched)\\b/",
+     "list:name(reference*|ref_*)"
+    ],
+    "runtime": []
+   },
+   "text": "Where a reference exists, run reference and candidate on many generated cases; print only the cases that differ. Example: python3 diffrun.py --ref './ref {}' --cand './cand {}' --ints 0:500",
+   "helper": "diffrun.py",
+   "evidence": "Brute-force ground-truth harness in 30 of 83 passes vs 2 of 27 fails; 211 probe-loop trials over 15 tasks; 8 tasks read.",
+   "evidence_n": 15,
+   "risk": "stochastic reference needs a pinned seed; large diffs flood context (cap lines); same-model reference shares misreadings",
+   "suits": "all",
+   "footprint": "toolkit\\b[^\\n]*\\bdiffrun\\.py\\b",
+   "gap": 0.29,
+   "states_pre": true
+  },
+  {
+   "id": "variant-sweep",
+   "name": "Change one part at a time, then score every variant of it in one process",
+   "delivery": "helper-script",
+   "trigger": {
+    "pre": [
+     "instr:/\\b(model|checkpoint|pipeline|stages?|layers?|components?)\\b/ & list:name(oracle*|reference*)",
+     "instr:/\\b(undocumented|not documented|unknown (format|layout|order|convention)s?|transpos\\w*)\\b/"
+    ],
+    "runtime": [
+     "obs:stuck"
+    ]
+   },
+   "text": "When changing one part lowers the error but never to zero, score every variant of that part in one process (score.py defines score(cfg) -> float): python3 sweep.py score.py --axis part=0,1",
+   "helper": "sweep.py",
+   "evidence": "All 5 mp passes (Codex 06 x3, 07; Claude Code 05) muted parts 1-13 steps after the first mismatch, then scored the marked part's readings in one table (exact in 5-9 decisions); ours ablated at r47 of 60 and r130 of 145.",
+   "evidence_n": 3,
+   "risk": "parts interact (score the joint table of the marked part); product too large (cap, then sample); symmetric variants tie",
+   "suits": "all",
+   "footprint": "toolkit\\b[^\\n]*\\bsweep\\.py\\b",
+   "gap": null
+  },
+  {
+   "id": "domain-vary",
+   "name": "Run the reference over a field's whole value domain",
+   "delivery": "helper-script",
+   "trigger": {
+    "pre": [],
+    "runtime": []
+   },
+   "text": "Probe a reference over each field's whole same-shape domain, not your own list; small output classes are the special values: python3 vary.py --ref './ref {}' --base '--f A' --vary 2",
+   "helper": "vary.py",
+   "evidence": "Whole-domain enumeration in 37 of 105 passing trials of one replay task (5 of 5 same-model passes); offline it listed the one missed table value in one call, 3.2 s.",
+   "evidence_n": 1,
+   "risk": "long domains sample (say so); numeric fields print many one-value classes; needs the other args in the base case",
+   "suits": "all",
+   "footprint": "toolkit\\b[^\\n]*\\bvary\\.py\\b",
+   "gap": null
+  },
+  {
+   "id": "reading-grid",
+   "name": "Score every shape-derived reading of arrays jointly",
+   "delivery": "helper-script",
+   "trigger": {
+    "pre": [],
+    "runtime": []
+   },
+   "text": "When a part scores better removed, score every reading of its arrays (each axis order and split) jointly: python3 readgrid.py score.py --arrays weights.safetensors:block",
+   "helper": "readgrid.py",
+   "evidence": "5 of 5 same-model passes of one checkpoint task scored a joint reading grid right after an ablation; offline the grid went from 16.5 to 1.2e-4 in one call.",
+   "evidence_n": 1,
+   "risk": "needs numpy; large grids fall back to single axes and pairs; score.py must not modify the arrays",
+   "suits": "all",
+   "footprint": "toolkit\\b[^\\n]*\\breadgrid\\.py\\b",
+   "gap": null
+  },
+  {
+   "id": "snapshot-and-cmp",
+   "name": "Snapshot, then compare byte for byte",
+   "delivery": "note",
+   "trigger": {
+    "pre": [
+     "kind:perf-tune",
+     "instr:/\\b(preserve|unchanged|byte-identical|intact|deterministic|must not (modify|change))\\b/"
+    ],
+    "runtime": []
+   },
+   "text": "Copy the original or the current good output into scratch before changing anything. After each change compare file by file with cmp and print same or different.",
+   "helper": null,
+   "evidence": "Backup copy in 240 trials of 16 tasks; cmp in 588 trials of 22 tasks; not discriminating, avoids silent regressions.",
+   "evidence_n": 22,
+   "risk": "deterministic outputs only; unrelated diff noise",
+   "suits": "all",
+   "footprint": "\\bcmp\\s|\\bcp\\s+(-\\w+\\s+)*\\S+\\s+\\S*(orig|backup|bak|snap)",
+   "gap": 0.0
+  },
+  {
+   "id": "fail-first-suite",
+   "name": "Run the shipped tests before editing",
+   "delivery": "note",
+   "trigger": {
+    "pre": [
+     "list:name(Makefile|tests|test|repro*)",
+     "instr:/\\b(npm test|pytest|make test|cargo test|go test|ctest|python3? -m unittest)\\b/"
+    ],
+    "runtime": []
+   },
+   "text": "Run the shipped test or reproduction command once before editing and keep the output. Add one regression test that fails on the original code, then re-run both after each patch.",
+   "helper": null,
+   "evidence": "12-step pass 0.2M vs 0.63M tokens median; only 5-18% of trials ship tests; 4 tasks.",
+   "evidence_n": 4,
+   "risk": "suite passes vacuously",
+   "suits": "all",
+   "footprint": "\\b(pytest|unittest|npm test|cargo test|go test|make test|ctest)\\b",
+   "gap": null
+  },
+  {
+   "id": "file-digest-peek",
+   "name": "One-call shape of data files and outputs",
+   "delivery": "helper-script",
+   "trigger": {
+    "pre": [
+     "list:ext(.csv|.tsv|.json|.jsonl|.npy|.npz|.db|.sqlite)"
+    ],
+    "runtime": [
+     "exec:same_data_read"
+    ]
+   },
+   "text": "One call prints each data file's shape: column types, null and distinct counts, sample rows. Run it on the inputs first and on your output last. Example: python3 peek.py in.csv",
+   "helper": "peek.py",
+   "evidence": "Dump-once cache in 353 trials of 17 tasks; reopen-and-check in passes and fails alike.",
+   "evidence_n": 17,
+   "risk": "large output (cap rows); reopen proves format, not meaning",
+   "suits": "all",
+   "footprint": "toolkit\\b[^\\n]*\\bpeek\\.py\\b",
+   "gap": 0.0
+  },
+  {
+   "id": "service-mirror",
+   "name": "Mirror a service to local files",
+   "delivery": "note",
+   "trigger": {
+    "pre": [
+     "instr:/(http:\\/\\/[\\w.-]+:\\d+|openapi\\.json|API\\.md|\\bportal\\b|gateway|endpoints?)/",
+     "list:name(API.md|docker-compose.yaml|credentials*)"
+    ],
+    "runtime": []
+   },
+   "text": "Fetch every readable endpoint once with GET requests into local JSON files plus an index of names and sizes. Query the files, not the service, and re-fetch only after you write.",
+   "helper": null,
+   "evidence": "Mirror to local files in 12 tasks; 68-101 trials each in 5 of them.",
+   "evidence_n": 12,
+   "risk": "POST-only data missed; stale after writes; large JSON enters context",
+   "suits": "all",
+   "footprint": "\\b(curl|wget)\\b[^\\n]*(\\s-o\\s|\\s-O\\s|>\\s*\\S+\\.json)",
+   "gap": null
+  },
+  {
+   "id": "doc-batch-convert",
+   "name": "Convert every document and scan to text once",
+   "delivery": "note",
+   "trigger": {
+    "pre": [
+     "list:ext(.pdf|.docx|.png) & instr:/\\b(pdf|ocr|scan|plate|invoice|manual|guide)\\b/"
+    ],
+    "runtime": []
+   },
+   "text": "Convert every PDF, scan and office file to text once, next to the source, with a table of file, characters and low-confidence flags. Read the text; view an image only where it is unreadable.",
+   "helper": null,
+   "evidence": "6 tasks (27-104 trials each); the cheap pass viewed 9 images after OCR.",
+   "evidence_n": 6,
+   "risk": "OCR errors pass as facts; tools missing (check command -v first)",
+   "suits": "all",
+   "footprint": "\\b(pdftotext|tesseract|pandoc|docx2txt|pdfplumber|pypdf)\\b|--convert-to",
+   "gap": null
+  },
+  {
+   "id": "image-zoom-sheet",
+   "name": "Zoom tiles and contact sheets for images",
+   "delivery": "note",
+   "trigger": {
+    "pre": [
+     "list:ext(.png|.jpg|.jpeg) & instr:/\\b(schematic|drawing|screenshot|poster|photo|frames?)\\b/"
+    ],
+    "runtime": []
+   },
+   "text": "For an image, make a labelled full view and upscaled tiles in one call. For many images, tile them into one contact sheet. View each sheet once.",
+   "helper": null,
+   "evidence": "Crop and resize in 96 of 110 and 93 of 110 trials of two drawing tasks; contact sheet in 4 tasks.",
+   "evidence_n": 4,
+   "risk": "image tokens per tile; cap tile count; needs pillow",
+   "suits": "all",
+   "footprint": "\\.(crop|resize|thumbnail)\\(|\\bmontage\\b",
+   "gap": null
+  },
+  {
+   "id": "process-hygiene",
+   "name": "Start and stop servers safely",
+   "delivery": "note",
+   "trigger": {
+    "pre": [
+     "instr:/\\b(next start|npm run dev|localhost:\\d+|server|daemon)\\b/"
+    ],
+    "runtime": [
+     "exec:killed"
+    ]
+   },
+   "text": "Start servers with nohup and a pid file, wait for the port or a log line, and stop by pid. Never run pkill -f with a pattern that also matches your own shell.",
+   "helper": null,
+   "evidence": "Exit 143/144/137 in 45, 39, 32 and 30 trials of 4 server-style tasks; one pattern-kill hit its own shell.",
+   "evidence_n": 4,
+   "risk": "wrapper must pass output through",
+   "suits": "all",
+   "footprint": "\\bnohup\\b|\\bsetsid\\b|\\$!|\\.pid\\b",
+   "gap": null
+  },
+  {
+   "id": "resource-probe-table",
+   "name": "Time and memory table with delta",
+   "delivery": "note",
+   "trigger": {
+    "pre": [
+     "kind:perf-tune",
+     "instr:/\\b(faster|latency|throughput|within \\d+ ?(s|ms|mb)|peak memory|speed ?up|\\d+x)\\b/"
+    ],
+    "runtime": []
+   },
+   "text": "Time the candidate three times and print median, peak memory and the stated limit in one row. Profile when over the limit. Repeat after each change and print only the delta.",
+   "helper": null,
+   "evidence": "Time wrappers in 725 trials of 20 tasks; engine metrics in 61 of 83 passes vs 9 of 27 fails on one task.",
+   "evidence_n": 20,
+   "risk": "noisy single samples",
+   "suits": "all",
+   "footprint": "/usr/bin/time\\b|\\bhyperfine\\b|perf_counter|\\btimeit\\b|tracemalloc|ru_maxrss",
+   "gap": 0.4
+  },
+  {
+   "id": "library-source-probe",
+   "name": "Look up the exact function in library source",
+   "delivery": "note",
+   "trigger": {
+    "pre": [
+     "kind:build-new",
+     "kind:numeric-opt",
+     "kind:perf-tune",
+     "kind:proof"
+    ],
+    "runtime": []
+   },
+   "text": "Look up the exact function in the installed library source with rg or inspect.getsource instead of guessing flags. Read a line range, not the whole file.",
+   "helper": null,
+   "evidence": "Library source looked up in 6 tasks (58-65 trials each in 4).",
+   "evidence_n": 6,
+   "risk": "huge files; give a line range",
+   "suits": "all",
+   "footprint": "inspect\\.getsource|site-packages/|dist-packages/",
+   "gap": null
+  },
+  {
+   "id": "contract-guard",
+   "name": "Protected files, public surface, banned words",
+   "delivery": "note",
+   "trigger": {
+    "pre": [
+     "instr:/(must not|do not|never|may not) (modify|edit|import|use|introduce|touch)|preserve|public (routes|api)|data-testid|frozen/"
+    ],
+    "runtime": []
+   },
+   "text": "Fingerprint protected files and the public surface (signatures, exports, routes, test ids) at the start. Before finishing, diff them and scan your sources for the banned words and imports the task lists.",
+   "helper": null,
+   "evidence": "Checksum of protected files in 19-38% of trials of 3 entries; 6 tasks; not discriminating, avoids self-inflicted damage.",
+   "evidence_n": 6,
+   "risk": "misses semantic cheats; dynamic imports",
+   "suits": "all",
+   "footprint": "\\b(sha256sum|md5sum|sha1sum)\\b|git diff --stat|hashlib\\.(sha256|md5)",
+   "gap": 0.0
+  },
+  {
+   "id": "binary-fingerprint-probe",
+   "name": "Fingerprint binary files in one table",
+   "delivery": "helper-script",
+   "trigger": {
+    "pre": [
+     "list:ext(.bin|.dat|.raw|.qcow2|.pcap|.img|.mp3)",
+     "list:name(*shard*|*chunk*)"
+    ],
+    "runtime": []
+   },
+   "text": "For binary data, print size, magic, entropy per block, printable strings, likely record size and offset-like words in one call. Example: python3 binprobe.py a.bin b.bin --at 0x100",
+   "helper": "binprobe.py",
+   "evidence": "od/xxd/objdump in 546 trials of 21 tasks; 3 tasks sampled for fingerprint tables.",
+   "evidence_n": 21,
+   "risk": "output size on thousands of files; heuristic thresholds",
+   "suits": "all",
+   "footprint": "toolkit\\b[^\\n]*\\bbinprobe\\.py\\b",
+   "gap": null
+  },
+  {
+   "id": "edit-time-syntax-guard",
+   "name": "Syntax check on every written source file",
+   "delivery": "engine-action",
+   "trigger": {
+    "pre": [],
+    "runtime": []
+   },
+   "text": "The engine runs a syntax check on each source file you write and appends the first error line to the write result. It warns only; it never rejects the write.",
+   "helper": null,
+   "evidence": "Lint on edit 18.0 vs 15.0 vs 10.3 percent resolved in a 2024 study; syntax gate in 501 trials of 16 tasks.",
+   "evidence_n": 16,
+   "risk": "slow checks (tsc) need a timeout; partial multi-file edits warn spuriously",
+   "suits": "all",
+   "footprint": null,
+   "gap": null
+  }
+ ]
+}

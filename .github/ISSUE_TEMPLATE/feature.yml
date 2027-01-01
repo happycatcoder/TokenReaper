@@ -1,0 +1,15 @@
+name: Feature
+description: Something you want it to do
+body:
+  - type: textarea
+    attributes:
+      label: The problem
+      description: "What costs you tokens, time or quality today? Issues are public: remove private content."
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What you would like
+  - type: textarea
+    attributes:
+      label: How we could measure it

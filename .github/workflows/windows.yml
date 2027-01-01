@@ -1,0 +1,51 @@
+name: windows
+on:
+  workflow_dispatch:  # by hand until it has passed once on GitHub
+permissions:
+  contents: read
+jobs:
+  codex-side:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        python: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: the Codex side, with a stand-in for Codex
+        working-directory: tests
+        env:
+          HARNESS_NO_KEYCHAIN: "1"
+        run: python -W ignore -m unittest -v test_reaper_windows
+      - name: install, then the installed command
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1
+          if ($LASTEXITCODE) { exit 1 }
+          powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1
+          if ($LASTEXITCODE) { exit 1 }
+          foreach ($verb in 'help', 'status', 'saved', 'bill') {
+            & "$env:USERPROFILE\.local\bin\reaper.cmd" $verb
+            if ($LASTEXITCODE) { exit 1 }
+          }
+          & "$env:USERPROFILE\.local\bin\reaper.cmd" on
+          if ($LASTEXITCODE -ne 1) { exit 1 }
+          exit 0
+      # needs no login: `codex sandbox` calls no model
+      - name: the real Codex sandbox
+        if: runner.os == 'Windows'
+        shell: powershell
+        env:
+          REAPER_REAL_CODEX: "1"
+        run: |
+          npm install -g @openai/codex
+          if ($LASTEXITCODE) { exit 1 }
+          cd tests
+          python -W ignore -m unittest -v test_reaper_windows.Real
+          exit $LASTEXITCODE

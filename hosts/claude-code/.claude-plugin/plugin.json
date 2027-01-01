@@ -1,0 +1,7 @@
+{
+  "name": "reaper",
+  "version": "0.1.0",
+  "description": "tokenReaper compression: condenses noisy tool output, keeps a capped completion gate, and reports what it saved. Loopback only: no network, no keys. `reaper team`, off by default, adds tools that hand work to Codex or an API model.",
+  "author": {"name": "tokenReaper"},
+  "license": "Apache-2.0"
+}

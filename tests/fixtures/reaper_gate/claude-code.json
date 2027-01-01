@@ -1,0 +1,10 @@
+{
+  "about": "A Claude Code session's hook payloads, in the shapes Claude Code sends (http hooks; Write's tool_response; Stop with stop_hook_active). {{CWD}} is filled at replay. transcript_path is never opened.",
+  "events": [
+    {"session_id": "cc-0001", "transcript_path": "{{CWD}}/.t/cc-0001.jsonl", "cwd": "{{CWD}}", "hook_event_name": "SessionStart", "source": "startup", "model": "m"},
+    {"session_id": "cc-0001", "transcript_path": "{{CWD}}/.t/cc-0001.jsonl", "cwd": "{{CWD}}", "permission_mode": "default", "hook_event_name": "UserPromptSubmit", "prompt": "Make the calculator add correctly; `python3 -m pytest -q` must pass."},
+    {"session_id": "cc-0001", "transcript_path": "{{CWD}}/.t/cc-0001.jsonl", "cwd": "{{CWD}}", "permission_mode": "default", "hook_event_name": "PreToolUse", "tool_name": "Write", "tool_use_id": "toolu_01", "tool_input": {"file_path": "{{CWD}}/calc.py", "content": "def add(a, b):\n    return a - b\n"}},
+    {"session_id": "cc-0001", "transcript_path": "{{CWD}}/.t/cc-0001.jsonl", "cwd": "{{CWD}}", "permission_mode": "default", "hook_event_name": "PostToolUse", "tool_name": "Write", "tool_use_id": "toolu_01", "tool_input": {"file_path": "{{CWD}}/calc.py", "content": "def add(a, b):\n    return a - b\n"}, "tool_response": {"type": "create", "filePath": "{{CWD}}/calc.py"}},
+    {"session_id": "cc-0001", "transcript_path": "{{CWD}}/.t/cc-0001.jsonl", "cwd": "{{CWD}}", "permission_mode": "default", "hook_event_name": "Stop", "stop_hook_active": false}
+  ]
+}

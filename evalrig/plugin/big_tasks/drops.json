@@ -1,0 +1,111 @@
+{
+"big_fields": {
+"broken": [
+"test_csv.py:MiscTestCase.test__all__"
+],
+"reveal": []
+},
+"big_helpwidth": {
+"broken": [],
+"reveal": [
+"test_textwrap.py:LongWordWithHyphensTestCase.test_break_long_words_not_on_hyphen",
+"test_textwrap.py:LongWordWithHyphensTestCase.test_break_long_words_on_hyphen",
+"test_textwrap.py:LongWordWithHyphensTestCase.test_break_on_hyphen_but_not_long_words",
+"test_textwrap.py:LongWordWithHyphensTestCase.test_do_not_break_long_words_or_on_hyphens"
+]
+},
+"big_loggers": {
+"broken": [
+"test_logging.py:ConfigDictTest.test_config_queue_handler",
+"test_logging.py:ConfigDictTest.test_listen_config_10_ok",
+"test_logging.py:ConfigDictTest.test_listen_config_1_ok",
+"test_logging.py:ConfigDictTest.test_listen_verify",
+"test_logging.py:ConfigDictTest.test_multiprocessing_queues",
+"test_logging.py:ConfigFileTest.test_logger_disabling",
+"test_logging.py:ExceptionTest.test_formatting",
+"test_logging.py:FormatterTest.test_issue_89047",
+"test_logging.py:HTTPHandlerTest.test_output",
+"test_logging.py:HandlerTest.test_post_fork_child_no_deadlock",
+"test_logging.py:HandlerTest.test_race",
+"test_logging.py:SocketHandlerTest.test_noserver",
+"test_logging.py:TimedRotatingFileHandlerTest.test_rollover",
+"test_logging.py:TimedRotatingFileHandlerTest.test_should_not_rollover"
+],
+"reveal": [
+"test_logging.py:ConfigFileTest.test_config7_ok"
+]
+},
+"big_longnames": {
+"broken": [
+"test_email/test_email.py:TestMiscellaneous.test_make_msgid_collisions"
+],
+"reveal": []
+},
+"big_mailfind": {
+"broken": [
+"test_email/test_email.py:TestMiscellaneous.test_make_msgid_collisions"
+],
+"reveal": []
+},
+"big_markup": {
+"broken": [
+"test_xml_etree.py:ElementTreeTest.test_attrib"
+],
+"reveal": [
+"test_sax.py:XmlgenTest.test_xmlgen_attr_escape"
+]
+},
+"big_months": {
+"broken": [
+"test_fractions.py:FractionTest.test_float_format_testfile"
+],
+"reveal": []
+},
+"big_ranges": {
+"broken": [],
+"reveal": []
+},
+"big_rename": {
+"broken": [],
+"reveal": []
+},
+"big_sizes": {
+"broken": [
+"test_configparser.py:BlatantOverrideConvertersTestCase.test_converters_at_init",
+"test_configparser.py:BlatantOverrideConvertersTestCase.test_inheritance",
+"test_configparser.py:BlatantOverrideConvertersTestCase.test_instance_assignment",
+"test_configparser.py:ConvertersTestCase.test_converters",
+"test_logging.py:ConfigDictTest.test_config_queue_handler",
+"test_logging.py:ConfigDictTest.test_listen_config_10_ok",
+"test_logging.py:ConfigDictTest.test_listen_config_1_ok",
+"test_logging.py:ConfigDictTest.test_listen_verify",
+"test_logging.py:ConfigDictTest.test_multiprocessing_queues",
+"test_logging.py:ExceptionTest.test_formatting",
+"test_logging.py:FormatterTest.test_issue_89047",
+"test_logging.py:HTTPHandlerTest.test_output",
+"test_logging.py:HandlerTest.test_post_fork_child_no_deadlock",
+"test_logging.py:HandlerTest.test_race",
+"test_logging.py:SocketHandlerTest.test_noserver",
+"test_logging.py:TimedRotatingFileHandlerTest.test_rollover",
+"test_logging.py:TimedRotatingFileHandlerTest.test_should_not_rollover"
+],
+"reveal": []
+},
+"big_tarnames": {
+"broken": [
+"test_tarfile.py:MiscTest.test_useful_error_message_when_modules_missing"
+],
+"reveal": [
+"test_tarfile.py:PaxReadTest.test_pax_header_bad_formats",
+"test_tarfile.py:PaxWriteTest.test_pax_extended_header",
+"test_tarfile.py:PaxWriteTest.test_pax_global_header"
+]
+},
+"big_zones": {
+"broken": [
+"test_http_cookies.py:CookieTests.test_unquote_large",
+"test_urllib2.py:HandlerTests.test_invalid_closed"
+],
+"reveal": []
+}
+}

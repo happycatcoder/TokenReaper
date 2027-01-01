@@ -1,0 +1,8 @@
+# Line ends stay LF in every checkout: sh cannot run a script with CRLF.
+* text=auto eol=lf
+
+# data kept as it was made
+*.csv -text
+*.png binary
+*.gz binary
+*.tgz binary

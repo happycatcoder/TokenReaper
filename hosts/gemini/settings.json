@@ -1,0 +1,78 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "name": "tokenreaper",
+            "type": "command",
+            "command": "{{FWD}} gemini --start 2>/dev/null || true",
+            "timeout": 2000
+          }
+        ]
+      }
+    ],
+    "BeforeAgent": [
+      {
+        "hooks": [
+          {
+            "name": "tokenreaper",
+            "type": "command",
+            "command": "{{HOOK}}",
+            "timeout": 2000
+          }
+        ]
+      }
+    ],
+    "BeforeTool": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "name": "tokenreaper",
+            "type": "command",
+            "command": "{{HOOK}}",
+            "timeout": 2000
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "name": "tokenreaper",
+            "type": "command",
+            "command": "{{HOOK}}",
+            "timeout": 2000
+          }
+        ]
+      }
+    ],
+    "AfterAgent": [
+      {
+        "hooks": [
+          {
+            "name": "tokenreaper",
+            "type": "command",
+            "command": "{{HOOK_STOP}}",
+            "timeout": 120000
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "name": "tokenreaper",
+            "type": "command",
+            "command": "{{HOOK}}",
+            "timeout": 2000
+          }
+        ]
+      }
+    ]
+  }
+}

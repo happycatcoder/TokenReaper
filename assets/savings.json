@@ -1,0 +1,57 @@
+{
+ "rows": [
+  {"task": "Small code fixes", "bench": "HumanEvalFix, all 164", "n": 164, "kind": "fix", "count": "right", "unit": "tasks", "plain": {"right": 164, "of": 164, "cost_usd": 0.0264, "seconds": 23}, "reaper": {"right": 492, "of": 492, "cost_usd": 0.000241, "seconds": 14}},
+  {"task": "Hard maintenance tasks", "bench": "10 tasks, 3 and 6 runs", "n": 10, "kind": "code", "count": "right", "unit": "solved", "plain": {"right": 30, "of": 30, "cost_usd": 0.0658, "seconds": 71}, "reaper": {"right": 60, "of": 60, "cost_usd": 0.01079, "seconds": 33}},
+  {"task": "Spec and repair tasks", "bench": "12 tasks, 3 and 6 runs", "n": 12, "kind": "code", "count": "right", "unit": "solved", "plain": {"right": 36, "of": 36, "cost_usd": 0.0494, "seconds": 61}, "reaper": {"right": 72, "of": 72, "cost_usd": 0.00994, "seconds": 33}},
+  {"task": "Larger projects", "bench": "12 tasks, 2 and 3 runs", "n": 12, "kind": "code", "count": "right", "unit": "solved",
+   "plain": {"right": 24, "of": 24, "cost_usd": 0.0770, "seconds": 62},
+   "reaper": {"right": 36, "of": 36, "cost_usd": 0.0391, "seconds": 57}},
+  {"task": "Terminal-Bench 4.1", "bench": "7 of 66 tasks, 1 run", "n": 7, "kind": "code", "count": "right", "unit": "solved", "plain": {"right": 6, "of": 7, "cost_usd": 0.542, "seconds": 540}, "reaper": {"right": 5, "of": 7, "cost_usd": 0.348, "seconds": 429}},
+  {"task": "Web pages into a table", "bench": "60 pages", "n": 60, "kind": "read", "count": "wrong", "unit": "facts", "plain": {"right": 1800, "of": 1800, "cost_usd": 0.138, "seconds": 84}, "reaper": {"right": 1800, "of": 1800, "cost_usd": 0.0266, "seconds": 65}},
+  {"task": "Web pages into a table", "bench": "240 pages", "n": 240, "kind": "read", "count": "wrong", "unit": "facts", "plain": {"right": 4800, "of": 4800, "cost_usd": 0.364, "seconds": 232}, "reaper": {"right": 4800, "of": 4800, "cost_usd": 0.072, "seconds": 90}},
+  {"task": "Reviews searched by meaning", "bench": "400 reviews, 3 and 5 runs", "n": 400, "kind": "read", "count": "missed", "unit": "", "plain": {"right": 32, "of": 33, "cost_usd": 0.116, "seconds": 59}, "reaper": {"right": 55, "of": 55, "cost_usd": 0.0173, "seconds": 60}},
+  {"task": "Reviews searched by meaning", "bench": "1,000 reviews, 3 runs", "n": 1000, "kind": "read", "count": "missed", "unit": "", "plain": {"right": 115, "of": 120, "cost_usd": 0.19, "seconds": 107}, "reaper": {"right": 119, "of": 120, "cost_usd": 0.0378, "seconds": 88}},
+  {"task": "Call notes searched by meaning", "bench": "2,500 notes", "n": 2500, "kind": "read", "count": "missed", "unit": "", "plain": {"right": 58, "of": 60, "cost_usd": 0.265, "seconds": 124}, "reaper": {"right": 171, "of": 180, "cost_usd": 0.168, "seconds": 100}}
+ ],
+ "newest": [
+  {"task": "Small code fixes", "bench": "HumanEvalFix", "right": 164, "of": 164, "cost_usd": 0.0907},
+  {"task": "Hard maintenance tasks", "bench": "10 tasks", "right": 30, "of": 30, "cost_usd": 0.2908},
+  {"task": "Spec and repair tasks", "bench": "12 tasks", "right": 36, "of": 36, "cost_usd": 0.2113},
+  {"task": "Larger projects", "bench": "12 tasks", "right": 24, "of": 24, "cost_usd": 0.2427},
+  {"task": "Web pages into a table", "bench": "60 pages", "right": 600, "of": 600, "cost_usd": 0.4870, "reaper": {"right": 1800, "of": 1800, "cost_usd": 0.0235}},
+  {"task": "Web pages into a table", "bench": "240 pages", "right": 2400, "of": 2400, "cost_usd": 1.132, "reaper": {"right": 4800, "of": 4800, "cost_usd": 0.0698}},
+  {"task": "Reviews searched by meaning", "bench": "400 reviews", "right": 11, "of": 11, "cost_usd": 0.4840, "reaper": {"right": 33, "of": 33, "cost_usd": 0.0163}},
+  {"task": "Reviews searched by meaning", "bench": "1,000 reviews", "right": 38, "of": 40, "cost_usd": 0.6900, "reaper": {"right": 119, "of": 120, "cost_usd": 0.0379}}
+ ],
+ "models": [
+  {"name": "plain, gpt-6.2-sol low (OpenAI's advice to start with)", "spec": [36, 36, 0.0494], "hard": [30, 30, 0.0658]},
+  {"name": "plain, gpt-6.2-sol medium", "spec": [12, 12, 0.0712], "hard": [10, 10, 0.0917]},
+  {"name": "plain, gpt-6.1-terra medium", "spec": [12, 12, 0.0216], "hard": [10, 10, 0.0272]},
+  {"name": "plain, gpt-6-luna medium", "spec": [4, 12, 0.0028], "hard": [1, 10, 0.0033]},
+  {"name": "**`reaper do`**", "spec": [72, 72, 0.00994], "hard": [60, 60, 0.01079]}
+ ],
+ "tasks": [
+  {"name": "Subtitle merging", "set": "hard", "plain_cents": 6.43, "plain_s": 69, "cents": 0.94, "s": 22},
+  {"name": "Insurance claims", "set": "hard", "plain_cents": 7.79, "plain_s": 65, "cents": 0.5, "s": 16},
+  {"name": "Irrigation planner", "set": "hard", "plain_cents": 6.96, "plain_s": 81, "cents": 2.14, "s": 73},
+  {"name": "Catering orders", "set": "hard", "plain_cents": 6.8, "plain_s": 78, "cents": 1.59, "s": 47},
+  {"name": "League tables", "set": "hard", "plain_cents": 5.52, "plain_s": 57, "cents": 0.6, "s": 18},
+  {"name": "Library lending", "set": "hard", "plain_cents": 5.57, "plain_s": 58, "cents": 0.77, "s": 17},
+  {"name": "Parking permits", "set": "hard", "plain_cents": 6.62, "plain_s": 77, "cents": 1.84, "s": 54},
+  {"name": "Payroll overtime", "set": "hard", "plain_cents": 6.72, "plain_s": 74, "cents": 0.56, "s": 20},
+  {"name": "Dependency resolver", "set": "hard", "plain_cents": 8.11, "plain_s": 103, "cents": 0.63, "s": 23},
+  {"name": "Ticket exchange", "set": "hard", "plain_cents": 4.91, "plain_s": 47, "cents": 1.22, "s": 43},
+  {"name": "Audio tool", "set": "spec", "plain_cents": 5.01, "plain_s": 58, "cents": 0.67, "s": 23},
+  {"name": "Text layout", "set": "spec", "plain_cents": 4.56, "plain_s": 49, "cents": 1.46, "s": 55},
+  {"name": "Parcel prices", "set": "spec", "plain_cents": 4.58, "plain_s": 49, "cents": 0.58, "s": 23},
+  {"name": "Sensor data", "set": "spec", "plain_cents": 4.53, "plain_s": 48, "cents": 0.85, "s": 38},
+  {"name": "Stock keeping", "set": "spec", "plain_cents": 4.84, "plain_s": 58, "cents": 0.56, "s": 18},
+  {"name": "Map tiles", "set": "spec", "plain_cents": 5.47, "plain_s": 68, "cents": 0.66, "s": 20},
+  {"name": "Door access rules", "set": "spec", "plain_cents": 6.51, "plain_s": 59, "cents": 1.15, "s": 33},
+  {"name": "Billing rules", "set": "spec", "plain_cents": 4.78, "plain_s": 54, "cents": 1.16, "s": 34},
+  {"name": "Clinic booking", "set": "spec", "plain_cents": 4.6, "plain_s": 54, "cents": 1.09, "s": 34},
+  {"name": "Energy tariff", "set": "spec", "plain_cents": 4.33, "plain_s": 49, "cents": 1.15, "s": 34},
+  {"name": "Course grading", "set": "spec", "plain_cents": 4.7, "plain_s": 53, "cents": 1.28, "s": 41},
+  {"name": "Lab rules", "set": "spec", "plain_cents": 5.47, "plain_s": 55, "cents": 1.33, "s": 43}
+ ]
+}

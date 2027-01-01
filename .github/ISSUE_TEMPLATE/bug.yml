@@ -1,0 +1,28 @@
+name: Bug
+description: Something does not work as documented
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Remove private content first: project paths, prompts, command output, names, keys and tokens. For a security problem, see SECURITY.md."
+  - type: textarea
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Output of `reaper status --json` (private content removed)
+      render: json
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: CLI and version
+      description: "Claude Code, Codex, Gemini CLI or opencode, with the version it prints"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: OS and Python version
+    validations:
+      required: true

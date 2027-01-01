@@ -1,0 +1,10 @@
+{
+  "about": "A Codex CLI 0.174 session's hook payloads (command hooks, the Claude Code hooks.json format): apply_patch carries its patch envelope, a shell tool_response is a plain string, the second Stop has stop_hook_active true. {{CWD}} is filled at replay.",
+  "events": [
+    {"session_id": "cx-0001", "transcript_path": "{{CWD}}/.t/cx-0001.jsonl", "cwd": "{{CWD}}", "hook_event_name": "SessionStart", "source": "startup", "model": "m"},
+    {"session_id": "cx-0001", "transcript_path": "{{CWD}}/.t/cx-0001.jsonl", "cwd": "{{CWD}}", "hook_event_name": "UserPromptSubmit", "turn_id": "t1", "model": "m", "prompt": "Make the calculator add correctly; `python3 -m pytest -q` must pass."},
+    {"session_id": "cx-0001", "transcript_path": "{{CWD}}/.t/cx-0001.jsonl", "cwd": "{{CWD}}", "hook_event_name": "PreToolUse", "turn_id": "t1", "model": "m", "tool_name": "apply_patch", "call_id": "call_01", "tool_input": {"input": "*** Begin Patch\n*** Update File: calc.py\n@@\n-    return a + b\n+    return a - b\n*** End Patch\n"}},
+    {"session_id": "cx-0001", "transcript_path": "{{CWD}}/.t/cx-0001.jsonl", "cwd": "{{CWD}}", "hook_event_name": "PostToolUse", "turn_id": "t1", "model": "m", "tool_name": "apply_patch", "call_id": "call_01", "tool_input": {"input": "*** Begin Patch\n*** Update File: calc.py\n@@\n-    return a + b\n+    return a - b\n*** End Patch\n"}, "tool_response": "Success. Updated the following files:\nM calc.py\n"},
+    {"session_id": "cx-0001", "transcript_path": "{{CWD}}/.t/cx-0001.jsonl", "cwd": "{{CWD}}", "hook_event_name": "Stop", "turn_id": "t1", "model": "m", "stop_hook_active": false, "last_assistant_message": "Done."}
+  ]
+}

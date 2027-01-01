@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""A stand-in for Claude Code's `claude plugin ...` CLI (tests only, no network, no model).
+
+It does to the config dir what Claude Code 2.1.336 was seen to do on a Mac, as unhelpfully as possible:
+- every call rewrites settings.json with its keys reordered (sorted) and its own indentation;
+- `marketplace add <dir>` records the marketplace in plugins/known_marketplaces.json and settings.json
+  (extraKnownMarketplaces); `install <plugin>@<market>` copies the plugin into plugins/cache/<market>/<plugin>/<ver>/,
+  records it in plugins/installed_plugins.json and enables it in settings.json;
+- `uninstall` and `marketplace remove` take the entries out but leave the bookkeeping files (with empty maps), the
+  cache folder and empty containers in settings.json behind.
+It also writes ~/.claude.json, as Claude Code does, which `reaper off` must never touch. Every call is appended to
+$FAKE_CLAUDE_LOG when set."""
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+
+cdir = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+plug = cdir / "plugins"
+argv = sys.argv[1:]
+if os.environ.get("FAKE_CLAUDE_LOG"):
+    with open(os.environ["FAKE_CLAUDE_LOG"], "a") as f:
+        f.write(" ".join(argv) + "\n")
+
+
+def load(p, default):
+    try:
+        return json.loads(p.read_text())
+    except (OSError, ValueError):
+        return default
+
+
+def save(p, d):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(d, indent=4, sort_keys=True))
+
+
+def settings(fn):
+    p = cdir / "settings.json"
+    d = load(p, {})
+    fn(d)
+    save(p, d)
+
+
+if argv[:1] != ["plugin"]:
+    sys.exit(2)
+cmd = argv[1:]
+known, inst = plug / "known_marketplaces.json", plug / "installed_plugins.json"
+if cmd[:2] == ["marketplace", "add"]:
+    src = Path(cmd[2]).resolve()
+    name = json.loads((src / ".claude-plugin" / "marketplace.json").read_text())["name"]
+    k = load(known, {})
+    k[name] = {"source": {"source": "directory", "path": str(src)}, "installLocation": str(src),
+               "lastUpdated": "2026-12-08T00:00:00.000Z"}
+    save(known, k)
+    settings(lambda d: d.setdefault("extraKnownMarketplaces", {}).__setitem__(
+        name, {"source": {"source": "directory", "path": str(src)}}))
+elif cmd[:2] == ["marketplace", "remove"]:
+    k = load(known, {})
+    if k.pop(cmd[2], None) is None:
+        print("marketplace not found", file=sys.stderr)
+        sys.exit(1)
+    save(known, k)
+    settings(lambda d: d.get("extraKnownMarketplaces", {}).pop(cmd[2], None))
+elif cmd[:1] == ["install"]:
+    plugin, market = cmd[1].split("@")
+    src = Path(load(known, {})[market]["installLocation"])
+    dst = plug / "cache" / market / plugin / "0.1.0"
+    if dst.exists():
+        shutil.rmtree(dst)
+    shutil.copytree(src / plugin, dst)
+    i = load(inst, {"version": 2, "plugins": {}})
+    i["plugins"][cmd[1]] = [{"scope": "user", "installPath": str(dst), "version": "0.1.0"}]
+    save(inst, i)
+    settings(lambda d: d.setdefault("enabledPlugins", {}).__setitem__(cmd[1], True))
+    hj = Path.home() / ".claude.json"
+    hj.write_text(json.dumps({**load(hj, {}), "numStartups": load(hj, {}).get("numStartups", 0) + 1}))
+elif cmd[:1] == ["uninstall"]:
+    i = load(inst, {"version": 2, "plugins": {}})
+    if i["plugins"].pop(cmd[1], None) is None:
+        print("plugin not installed", file=sys.stderr)
+        sys.exit(1)
+    save(inst, i)
+    settings(lambda d: d.get("enabledPlugins", {}).pop(cmd[1], None))
+elif cmd[:1] == ["list"]:
+    for k in load(inst, {"plugins": {}})["plugins"]:
+        print(k)
+else:
+    sys.exit(2)
